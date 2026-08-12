@@ -17,21 +17,37 @@
     }
     .site-nav {
       width: 100%;
-      max-width: 800px;
+      max-width: none;
       margin: 0 auto;
-      padding: 22px 20px 4px;
+      padding: 14px max(20px, calc((100vw - 800px) / 2));
       box-sizing: border-box;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
       gap: 22px;
       font-size: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .site-nav a {
       color: #555;
       text-decoration: none;
+      white-space: nowrap;
+      transition: color 160ms ease;
     }
     .site-nav a:hover {
       color: #1772d0;
+    }
+    .site-nav a.active {
+      color: #1772d0;
+      font-weight: 600;
+    }
+    .page-section {
+      scroll-margin-top: 72px;
     }
     .profile-layout {
       width: 100%;
@@ -196,11 +212,16 @@
     }
     @media (max-width: 640px) {
       .site-nav {
-        justify-content: center;
-        padding-top: 16px;
-        flex-wrap: wrap;
-        gap: 8px 16px;
+        justify-content: flex-start;
+        padding: 12px 16px;
+        gap: 20px;
         line-height: 1.4;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+      .site-nav::-webkit-scrollbar {
+        display: none;
       }
       .profile-layout,
       .profile-layout tbody,
@@ -494,6 +515,36 @@
     window.addEventListener('scroll', function() {
       backToTop.style.display = window.scrollY > 360 ? 'block' : 'none';
     }, { passive: true });
+
+    const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+    const observedSections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveSection(sectionId) {
+      navLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + sectionId;
+        link.classList.toggle('active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+          link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) setActiveSection(visible[0].target.id);
+    }, {
+      rootMargin: '-64px 0px -55% 0px',
+      threshold: [0, 0.15, 0.4, 0.7]
+    });
+
+    observedSections.forEach(section => sectionObserver.observe(section));
   </script>
 </body>
 </html>
