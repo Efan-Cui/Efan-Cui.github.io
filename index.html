@@ -107,10 +107,100 @@
       vertical-align: -2px;
       margin-right: 3px;
     }
+    .placeholder-note {
+      margin: 8px 0 18px;
+      color: #777;
+      font-size: 13px;
+    }
+    .placeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .placeholder-card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .placeholder-card h3 {
+      margin: 0 0 7px;
+      color: #222;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .placeholder-card p {
+      margin: 5px 0;
+      color: #555;
+      line-height: 1.55;
+    }
+    .placeholder-label {
+      display: inline-block;
+      margin-bottom: 9px;
+      padding: 3px 7px;
+      border: 1px solid #d7d7d7;
+      border-radius: 4px;
+      color: #777;
+      background: #f7f7f7;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .publication-item {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .publication-item:first-of-type {
+      border-top: 1px solid #e8e8e8;
+    }
+    .publication-image {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 5px;
+      filter: grayscale(25%);
+      opacity: 0.82;
+    }
+    .publication-content h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+    .publication-content p {
+      margin: 5px 0;
+    }
+    .placeholder-link {
+      color: #999;
+      pointer-events: none;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 22px;
+      padding: 20px 0;
+      border-top: 1px solid #e8e8e8;
+    }
+    .timeline-period {
+      color: #666;
+      font-size: 14px;
+    }
+    .simple-list {
+      margin: 16px 0 0;
+      padding-left: 20px;
+    }
+    .simple-list li {
+      margin: 10px 0;
+    }
     @media (max-width: 640px) {
       .site-nav {
         justify-content: center;
         padding-top: 16px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        line-height: 1.4;
       }
       .profile-layout,
       .profile-layout tbody,
@@ -133,14 +223,27 @@
         grid-template-columns: 1fr;
         gap: 5px;
       }
+      .placeholder-grid {
+        grid-template-columns: 1fr;
+      }
+      .publication-item,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+      .publication-image {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
     <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
     <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
   </nav>
 
   <main>
@@ -148,7 +251,7 @@
       <table class="profile-layout"><tbody><tr>
         <td class="profile-copy">
           <p style="text-align:center">
-            <name>Yifan Cui &nbsp;|&nbsp; 崔一帆<span id="bio-copy" style="cursor:pointer;margin-left:6px;" title="Copy bio">📋</span></name>
+            <name>Yifan Cui &nbsp;|&nbsp; 崔艺凡<span id="bio-copy" style="cursor:pointer;margin-left:6px;" title="Copy bio">📋</span></name>
           </p>
           <p>
             I am a master's student in Computer Technology at the
@@ -185,6 +288,108 @@
       </tr></tbody></table>
     </section>
 
+    <section id="news" class="page-section section-wrap">
+      <heading>News</heading>
+      <p class="placeholder-note">This section is reserved for future research, publication, and career updates.</p>
+      <ul class="simple-list">
+        <li><strong>XXX 20XX:</strong> XXX news or milestone.</li>
+        <li><strong>XXX 20XX:</strong> XXX news or milestone.</li>
+        <li><strong>XXX 20XX:</strong> XXX news or milestone.</li>
+      </ul>
+    </section>
+
+    <section id="publications" class="page-section section-wrap">
+      <heading>Publications</heading>
+      <p class="placeholder-note">Publication entries below are placeholders and do not represent published work.</p>
+      <article class="publication-item">
+        <img class="publication-image" src="images/paper/rarelens.png" alt="Placeholder publication image">
+        <div class="publication-content">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX: Paper Title</h3>
+          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
+          <p><em>XXX Conference or Journal, 20XX</em></p>
+          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
+          <p>XXX short description of the research problem, method, and main result.</p>
+        </div>
+      </article>
+      <article class="publication-item">
+        <img class="publication-image" src="images/paper/gamecraft-bench.png" alt="Placeholder publication image">
+        <div class="publication-content">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX: Paper Title</h3>
+          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
+          <p><em>XXX Conference or Journal, 20XX</em></p>
+          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
+          <p>XXX short description of the research problem, method, and main result.</p>
+        </div>
+      </article>
+      <article class="publication-item">
+        <img class="publication-image" src="images/paper/microverse.png" alt="Placeholder publication image">
+        <div class="publication-content">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX: Paper Title</h3>
+          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
+          <p><em>XXX Conference or Journal, 20XX</em></p>
+          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
+          <p>XXX short description of the research problem, method, and main result.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" class="page-section section-wrap">
+      <heading>Experience</heading>
+      <p class="placeholder-note">Reserved for internship, research assistant, and work experience.</p>
+      <article class="timeline-item">
+        <div class="timeline-period">XXX 20XX - XXX 20XX</div>
+        <div>
+          <span class="placeholder-label">Placeholder</span>
+          <h3 style="margin:0 0 7px;">XXX Organization</h3>
+          <p><strong>XXX Position</strong></p>
+          <p>XXX responsibilities, technical contributions, and measurable outcomes.</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <div class="timeline-period">XXX 20XX - XXX 20XX</div>
+        <div>
+          <span class="placeholder-label">Placeholder</span>
+          <h3 style="margin:0 0 7px;">XXX Organization</h3>
+          <p><strong>XXX Position</strong></p>
+          <p>XXX responsibilities, technical contributions, and measurable outcomes.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects" class="page-section section-wrap">
+      <heading>Projects</heading>
+      <p class="placeholder-note">Reserved for selected research and engineering projects.</p>
+      <div class="placeholder-grid">
+        <article class="placeholder-card">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX Project</h3>
+          <p>XXX project objective and your main contribution.</p>
+          <p><span class="placeholder-link">Code</span> / <span class="placeholder-link">Demo</span></p>
+        </article>
+        <article class="placeholder-card">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX Project</h3>
+          <p>XXX project objective and your main contribution.</p>
+          <p><span class="placeholder-link">Code</span> / <span class="placeholder-link">Demo</span></p>
+        </article>
+        <article class="placeholder-card">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX Project</h3>
+          <p>XXX project objective and your main contribution.</p>
+          <p><span class="placeholder-link">Code</span> / <span class="placeholder-link">Demo</span></p>
+        </article>
+        <article class="placeholder-card">
+          <span class="placeholder-label">Placeholder</span>
+          <h3>XXX Project</h3>
+          <p>XXX project objective and your main contribution.</p>
+          <p><span class="placeholder-link">Code</span> / <span class="placeholder-link">Demo</span></p>
+        </article>
+      </div>
+    </section>
+
     <section id="education" class="page-section section-wrap">
       <heading>Education</heading>
       <div class="education-list">
@@ -205,6 +410,16 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <section id="awards" class="page-section section-wrap">
+      <heading>Awards and Honors</heading>
+      <p class="placeholder-note">Reserved for scholarships, competitions, and academic honors.</p>
+      <ul class="simple-list">
+        <li><strong>20XX:</strong> XXX Award or Scholarship.</li>
+        <li><strong>20XX:</strong> XXX Award or Scholarship.</li>
+        <li><strong>20XX:</strong> XXX Award or Scholarship.</li>
+      </ul>
     </section>
   </main>
 
