@@ -174,12 +174,13 @@
       border-top: 1px solid #e8e8e8;
     }
     .publication-image {
+      display: block;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
+      height: auto;
       border-radius: 5px;
-      filter: grayscale(25%);
-      opacity: 0.82;
+    }
+    .publication-preview {
+      align-self: center;
     }
     .publication-content h3 {
       margin: 0 0 7px;
@@ -321,38 +322,17 @@
 
     <section id="publications" class="page-section section-wrap">
       <heading>Publications</heading>
-      <p class="placeholder-note">Publication entries below are placeholders and do not represent published work.</p>
       <article class="publication-item">
-        <img class="publication-image" src="images/paper/rarelens.png" alt="Placeholder publication image">
+        <a class="publication-preview" href="projects/tangentquant/" aria-label="Open the TangentQuant project page">
+          <img class="publication-image" src="projects/tangentquant/media/teaser.webp" width="2800" height="727"
+               loading="lazy" alt="TangentQuant compares low-bit video generation and inference efficiency against FP16.">
+        </a>
         <div class="publication-content">
-          <span class="placeholder-label">Placeholder</span>
-          <h3>XXX: Paper Title</h3>
-          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
-          <p><em>XXX Conference or Journal, 20XX</em></p>
-          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
-          <p>XXX short description of the research problem, method, and main result.</p>
-        </div>
-      </article>
-      <article class="publication-item">
-        <img class="publication-image" src="images/paper/gamecraft-bench.png" alt="Placeholder publication image">
-        <div class="publication-content">
-          <span class="placeholder-label">Placeholder</span>
-          <h3>XXX: Paper Title</h3>
-          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
-          <p><em>XXX Conference or Journal, 20XX</em></p>
-          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
-          <p>XXX short description of the research problem, method, and main result.</p>
-        </div>
-      </article>
-      <article class="publication-item">
-        <img class="publication-image" src="images/paper/microverse.png" alt="Placeholder publication image">
-        <div class="publication-content">
-          <span class="placeholder-label">Placeholder</span>
-          <h3>XXX: Paper Title</h3>
-          <p><strong>Yifan Cui</strong>, XXX, XXX</p>
-          <p><em>XXX Conference or Journal, 20XX</em></p>
-          <p><span class="placeholder-link">Paper</span> / <span class="placeholder-link">Code</span> / <span class="placeholder-link">Project Page</span></p>
-          <p>XXX short description of the research problem, method, and main result.</p>
+          <h3><a href="projects/tangentquant/">Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers</a></h3>
+          <p>Bo-Wen Zhang, <strong>Yifan Cui</strong>, Xiaobin Zhu, Shuo Huang, Jihong Zhang, Xu-Cheng Yin</p>
+          <p><em>AAAI 2027</em></p>
+          <p>TangentQuant preserves adjacent-frame denoising dynamics to improve temporal consistency in low-bit video generation.</p>
+          <p><a href="projects/tangentquant/">Project Page</a></p>
         </div>
       </article>
     </section>
