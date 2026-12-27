@@ -23,11 +23,9 @@ ICONS = {
     'poster': '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10m-5-4v4M7 7h10M7 11h3m4 0h3"/>',
     'video': '<rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/>',
     'slides': '<path d="M2 3h20M4 3v13h16V3M12 16v5m-4 0h8M8 12l3-3 2 2 3-4"/>',
-    'bibtex': '<path d="M9 4H7a2 2 0 0 0-2 2v4l-3 2 3 2v4a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v4l3 2-3 2v4a2 2 0 0 1-2 2h-2"/>'
 }
 LABELS = {'paper': ('Paper', '论文'), 'code': ('Code', '代码'), 'project': ('Project', '项目'),
-          'poster': ('Poster', '海报'), 'video': ('Oral video', '报告视频'), 'slides': ('Slides', '幻灯片'),
-          'bibtex': ('BibTeX', 'BibTeX')}
+          'poster': ('Poster', '海报'), 'video': ('Oral video', '报告视频'), 'slides': ('Slides', '幻灯片')}
 
 
 def version(path):
@@ -154,9 +152,7 @@ def publication(p):
     for kind, (en, zh) in LABELS.items():
         label = translated('span', {'en': en, 'zh': zh})
         icon = f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[kind]}</svg>'
-        if kind == 'bibtex':
-            links.append(f'<button type="button" class="bib-toggle" aria-controls="bib-{key}" aria-expanded="false" hidden>{icon}{label}</button>')
-        elif p.get(kind):
+        if p.get(kind):
             links.append(f'<a href="{url(p[kind])}">{icon}{label}</a>')
     oral = ' <strong class="publication-oral">Oral</strong>' if p['oral'] else ''
     actions = '\n            '.join(links)
@@ -174,15 +170,6 @@ def publication(p):
           <div class="publication-links">
             {actions}
           </div>
-          <noscript><a href="citations/{key}.bib">BibTeX</a></noscript>
-        </div>
-        <div class="bib-panel" id="bib-{key}" hidden>
-          <div class="bib-tools">
-            <a href="citations/{key}.bib" download data-zh="下载 .bib">Download .bib</a>
-            <button class="bib-copy" type="button" data-zh="复制 BibTeX">Copy BibTeX</button>
-            <span role="status"></span>
-          </div>
-          <pre tabindex="0"><code>{esc(bibtex(p))}</code></pre>
         </div>
       </article>"""
 

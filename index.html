@@ -418,13 +418,13 @@
     .publication-content { min-width: 0; }
     .patent-events .event-date { white-space: nowrap; }
     .patent-events span a { margin-left: 12px; vertical-align: middle; }
-    .publication-links, .bib-tools {
+    .publication-links {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 16px;
     }
-    :is(.publication-links, .patent-events) a, .bib-toggle {
+    :is(.publication-links, .patent-events) a {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -434,38 +434,14 @@
       min-height: 20px;
     }
     :is(.publication-links, .patent-events) svg { width: 16px; height: 16px; flex: none; }
-    .bib-toggle, .bib-copy {
-      font-family: inherit;
-      color: var(--link-orange);
-      background: transparent;
-      border: 0;
-      padding: 0;
-    }
-    .bib-toggle:hover, .bib-copy:hover { color: #6e3519; }
-    :is(.publication-links, .patent-events) :is(a, button):hover,
-    .bib-toggle[aria-expanded="true"], .bib-tools a:hover {
+    :is(.publication-links, .patent-events) a:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .bib-panel {
-      grid-column: 1 / -1;
-      min-width: 0;
-      padding: 14px 16px;
-      border: 1px solid #e8e8e8;
-      background: #fafafa;
-      border-radius: 6px;
-    }
-    .bib-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.55; margin: 12px 0 0; }
-    .bib-copy { border: 1px solid currentColor; padding: 5px 9px; border-radius: 5px; }
-    .bib-tools :is(a,button) { color: #9d5300; font-size: 14px; }
-    .bib-tools [role="status"] { font-size: 13px; }
-    .bib-tools button:focus-visible, .bib-toggle:focus-visible { outline: 2px solid var(--link-orange); outline-offset: 3px; }
-    [data-theme="dark"] .bib-panel { background: #202328; border-color: #393e47; }
-    [data-theme="dark"] :is(.bib-toggle,.bib-copy) { color: #ffb455; }
     @media (max-width: 480px) {
       .publication-links { justify-content: space-between; gap: 6px 2px; }
       .patent-events a { font-size: 13px; min-height: 24px; }
-      .publication-links :is(a,button) {
+      .publication-links a {
         flex-direction: column;
         justify-content: center;
         min-width: 42px;
@@ -733,24 +709,7 @@
             <a href="https://github.com/Efan-Cui/TangentQuant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#github-mark" fill="currentColor" stroke="none"/></svg><span data-zh="代码">Code</span></a>
             <a href="/TangentQuant/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-zh="项目">Project</span></a>
             <a href="/TangentQuant/media/TangentQuant-Poster.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10m-5-4v4M7 7h10M7 11h3m4 0h3"/></svg><span data-zh="海报">Poster</span></a>
-            <button type="button" class="bib-toggle" aria-controls="bib-tangentquant" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v4l-3 2 3 2v4a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v4l3 2-3 2v4a2 2 0 0 1-2 2h-2"/></svg><span data-zh="BibTeX">BibTeX</span></button>
           </div>
-          <noscript><a href="citations/tangentquant.bib">BibTeX</a></noscript>
-        </div>
-        <div class="bib-panel" id="bib-tangentquant" hidden>
-          <div class="bib-tools">
-            <a href="citations/tangentquant.bib" download data-zh="下载 .bib">Download .bib</a>
-            <button class="bib-copy" type="button" data-zh="复制 BibTeX">Copy BibTeX</button>
-            <span role="status"></span>
-          </div>
-          <pre tabindex="0"><code>@inproceedings{tangentquant,
-  title = {Quantize Dynamics, Not States: Tangent-Preserving Quantization for
-           Video Diffusion Transformers},
-  author = {Zhang, Bo-Wen and Cui, Yifan and Zhu, Xiaobin and Huang, Shuo and
-            Zhang, Jihong and Yin, Xu-Cheng},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year = {2027}
-}</code></pre>
         </div>
       </article>
       <!-- end papers -->
@@ -828,7 +787,7 @@
         <p class="mountain-footnote">
           <span data-zh="崔艺凡 | 北京科技大学">Yifan Cui | University of Science and Technology Beijing</span>
           <!-- begin updated -->
-          <span class="mountain-updated" data-revision="ce7e91062fadd08e" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <span class="mountain-updated" data-revision="7cbf137c96bd6497" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
           <!-- end updated -->
         </p>
       </div>
@@ -852,6 +811,6 @@
     </form>
   </dialog>
   <script defer src="profile-data.js?v=20d96a36e8"></script>
-  <script defer src="profile.js?v=3a7073096c"></script>
+  <script defer src="profile.js?v=084bd2f7f9"></script>
 </body>
 </html>
