@@ -171,10 +171,7 @@
       gap: 9px 16px;
     }
     .contact-links a { white-space: nowrap; }
-    .contact-links [aria-disabled="true"], .contact-links [aria-disabled="true"]:hover {
-      color: #72767e;
-      cursor: default;
-    }
+    .contact-links [aria-disabled="true"] { cursor: default; }
     .contact-links svg {
       width: 15px;
       height: 15px;
@@ -265,15 +262,15 @@
       background: #17191d;
       color: #e6e7eb;
     }
-    [data-theme="dark"] main a[href] { color: #ffb455; }
-    [data-theme="dark"] main a[href]:is(:hover, :focus) { color: #ffdbab; }
+    [data-theme="dark"] main a { color: #ffb455; }
+    [data-theme="dark"] main a:is(:hover, :focus) { color: #ffdbab; }
     [data-theme="dark"] .site-nav { background: rgba(23,25,29,.96); }
     [data-theme="dark"] .site-nav :is(a, button),
     [data-theme="dark"] .education-detail strong { color: #e6e7eb; }
     [data-theme="dark"] .site-nav a:is(.active, :hover) { color: #83bbff; }
     [data-theme="dark"] :is(.research-tag, .site-nav button:hover) { background: #25292f; color: #e6e7eb; }
     [data-theme="dark"] .lang-switch button[aria-pressed="true"] { color: #ffb455; }
-    [data-theme="dark"] :is(.education-period, .timeline-period, .contact-links [aria-disabled="true"]) { color: #adb3be; }
+    [data-theme="dark"] :is(.education-period, .timeline-period) { color: #adb3be; }
     [data-theme="dark"] :is(.site-nav, .nav-links, .research-tag, .education-list, .education-item, .timeline-item, .publication-item, .patent-entry) { border-color: #393e47; }
     [data-theme="dark"] .publication-oral { background: #462c1b; color: #ffc18d; }
     [data-theme="dark"] .mountain-stage::before {
