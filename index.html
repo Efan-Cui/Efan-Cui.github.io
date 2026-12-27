@@ -164,9 +164,6 @@
       text-transform: uppercase;
     }
     .publication-item {
-      display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
-      gap: 20px;
       padding: 20px 0;
       border-bottom: 1px solid #e8e8e8;
     }
@@ -177,17 +174,32 @@
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 5px;
     }
     .publication-preview {
-      align-self: center;
+      display: block;
+      margin-top: 18px;
+    }
+    .publication-oral {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 2px 9px;
+      border-radius: 100px;
+      background: #fff0e6;
+      color: #a4370b;
+      font-size: 13px;
     }
     .publication-content h3 {
       margin: 0 0 7px;
-      font-size: 16px;
+      font-size: 18px;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .publication-content h3 a {
+      font-size: inherit;
     }
     .publication-content p {
       margin: 5px 0;
+      line-height: 1.5;
     }
     .placeholder-link {
       color: #999;
@@ -248,12 +260,8 @@
       .placeholder-grid {
         grid-template-columns: 1fr;
       }
-      .publication-item,
       .timeline-item {
         grid-template-columns: 1fr;
-      }
-      .publication-image {
-        max-width: 100%;
       }
     }
   </style>
@@ -323,17 +331,18 @@
     <section id="publications" class="page-section section-wrap">
       <heading>Publications</heading>
       <article class="publication-item">
-        <a class="publication-preview" href="/TangentQuant/" aria-label="Open the TangentQuant project page">
-          <img class="publication-image" src="/TangentQuant/media/teaser.webp" width="2800" height="727"
-               loading="lazy" alt="TangentQuant compares low-bit video generation and inference efficiency against FP16.">
-        </a>
         <div class="publication-content">
           <h3><a href="/TangentQuant/">Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers</a></h3>
           <p>Bo-Wen Zhang, <strong>Yifan Cui</strong>, Xiaobin Zhu, Shuo Huang, Jihong Zhang, Xu-Cheng Yin</p>
-          <p><em>AAAI 2027</em></p>
+          <p><em>AAAI 2027</em> <strong class="publication-oral">Oral</strong></p>
           <p>TangentQuant preserves adjacent-frame denoising dynamics to improve temporal consistency in low-bit video generation.</p>
           <p><a href="/TangentQuant/">Project Page</a></p>
         </div>
+        <a class="publication-preview" href="/TangentQuant/media/method.webp" target="_blank" rel="noopener"
+           aria-label="Open the full-resolution TangentQuant method overview in a new tab">
+          <img class="publication-image" src="/TangentQuant/media/method.webp" width="2800" height="1410"
+               loading="lazy" decoding="async" alt="TangentQuant method overview showing the state–dynamics mismatch, tangent lattice construction and denoising-guided projection.">
+        </a>
       </article>
     </section>
 
