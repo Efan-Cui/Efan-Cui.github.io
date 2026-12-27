@@ -415,13 +415,14 @@
       margin: 5px 0;
     }
     .publication-content { min-width: 0; }
-    .publication-links, .bib-tools {
+    .patent-links { margin-top: 6px; }
+    .publication-links, .patent-links, .bib-tools {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 16px;
     }
-    .publication-links a, .bib-toggle {
+    :is(.publication-links, .patent-links) a, .bib-toggle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -430,7 +431,7 @@
       white-space: nowrap;
       min-height: 20px;
     }
-    .publication-links svg { width: 16px; height: 16px; flex: none; }
+    :is(.publication-links, .patent-links) svg { width: 16px; height: 16px; flex: none; }
     .bib-toggle, .bib-copy {
       font-family: inherit;
       color: var(--link-orange);
@@ -439,7 +440,7 @@
       padding: 0;
     }
     .bib-toggle:hover, .bib-copy:hover { color: #6e3519; }
-    .publication-links :is(a, button):hover,
+    :is(.publication-links, .patent-links) :is(a, button):hover,
     .bib-toggle[aria-expanded="true"], .bib-tools a:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -461,7 +462,7 @@
     [data-theme="dark"] :is(.bib-toggle,.bib-copy) { color: #ffb455; }
     @media (max-width: 480px) {
       .publication-links { justify-content: space-between; gap: 6px 2px; }
-      .publication-links :is(a,button) {
+      :is(.publication-links, .patent-links) :is(a,button) {
         flex-direction: column;
         justify-content: center;
         min-width: 42px;
@@ -755,6 +756,12 @@
 
     <section id="patents" class="page-section section-wrap" data-optional hidden>
       <h2 class="section-title" data-zh="专利成果">Patents</h2>
+      <template id="patent-resources">
+        <div class="patent-links">
+          <a data-resource="details"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Google Patents</a>
+          <a data-resource="pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8M8 16h6"/></svg>PDF</a>
+        </div>
+      </template>
       <div class="entries"></div>
     </section>
 
@@ -822,7 +829,7 @@
         <p class="mountain-footnote">
           <span data-zh="崔艺凡 | 北京科技大学">Yifan Cui | University of Science and Technology Beijing</span>
           <!-- begin updated -->
-          <span class="mountain-updated" data-revision="357d9230c956d311" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <span class="mountain-updated" data-revision="a9db0281a94f4423" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
           <!-- end updated -->
         </p>
       </div>
@@ -846,6 +853,6 @@
     </form>
   </dialog>
   <script defer src="profile-data.js?v=20d96a36e8"></script>
-  <script defer src="profile.js?v=2e8df975a2"></script>
+  <script defer src="profile.js?v=2293b2897b"></script>
 </body>
 </html>

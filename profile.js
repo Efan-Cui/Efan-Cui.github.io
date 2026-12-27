@@ -157,7 +157,11 @@
 
   function renderPatent(parent, patent) {
     const article = append(parent, 'article', '', 'patent-entry');
-    renderTitle(article, patent);
+    const detailsURL = publicURL(patent.url).replace(
+      /^(https:\/\/patents\.google\.com\/patent\/[^/]+\/)(?:zh|en)\/?$/,
+      '$1' + (chinese ? 'zh' : 'en')
+    );
+    renderTitle(article, { ...patent, url: detailsURL });
     if (patent.inventors?.length) {
       const names = append(article, 'p', '', 'inventors');
       for (const inventor of patent.inventors) {
@@ -177,13 +181,6 @@
       const line = append(article, 'p', info);
       if (info && status) line.append(' · ');
       if (status) append(line, 'span', status[chinese ? 1 : 0], 'patent-status ' + patent.status);
-      const pdf = publicURL(patent.pdf);
-      if (pdf) {
-        line.append(' · ');
-        const link = append(line, 'a', 'PDF');
-        link.href = pdf;
-        link.setAttribute('aria-label', localized(patent.title) + ' (PDF)');
-      }
     }
     const events = [
       ['applicationNumber', 'filed', 'Filed', '申请'],
@@ -197,6 +194,19 @@
       if (patent[number]) event.append(' ' + patent[number]);
       if (patent[date]) event.append(' (' + patent[date] + ')');
     }
+    const urls = { details: detailsURL, pdf: publicURL(patent.pdf) };
+    if (!urls.details && !urls.pdf) return;
+    const resources = document.getElementById('patent-resources').content.cloneNode(true);
+    for (const link of resources.querySelectorAll('a')) {
+      const url = urls[link.dataset.resource];
+      if (!url) {
+        link.remove();
+        continue;
+      }
+      link.href = url;
+      link.setAttribute('aria-label', link.textContent + ' · ' + localized(patent.title));
+    }
+    article.append(resources);
   }
 
   function renderSections() {
