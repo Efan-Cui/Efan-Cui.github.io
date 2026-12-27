@@ -188,21 +188,25 @@
       ['grantNumber', 'granted', 'Granted', '授权公告']
     ];
     const details = append(article, 'div', '', 'patent-events');
+    let linkParent = details;
     for (const [number, date, en, zh] of events) {
       if (!patent[number] && !patent[date]) continue;
       const event = append(details, 'span', chinese ? zh : en);
       if (patent[number]) event.append(' ' + patent[number]);
-      if (patent[date]) event.append(' (' + patent[date] + ')');
+      linkParent = event;
+      if (patent[date]) {
+        event.append(' ');
+        linkParent = append(event, 'span', '(' + patent[date] + ')', 'event-date');
+      }
     }
     const fullTextURL = detailsURL || publicURL(patent.pdf);
     if (!fullTextURL) return;
-    const resources = document.getElementById('patent-resources').content.cloneNode(true);
-    const link = resources.querySelector('a');
+    const link = document.getElementById('patent-resources').content.querySelector('a').cloneNode(true);
     const label = chinese ? '原文' : 'Full Text';
     link.href = fullTextURL;
     link.append(label);
     link.setAttribute('aria-label', label + ' · ' + localized(patent.title));
-    article.append(resources);
+    linkParent.append(link);
   }
 
   function renderSections() {

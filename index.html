@@ -415,14 +415,15 @@
       margin: 5px 0;
     }
     .publication-content { min-width: 0; }
-    .patent-links { margin-top: 6px; }
-    .publication-links, .patent-links, .bib-tools {
+    .patent-events .event-date { white-space: nowrap; }
+    .patent-events span a { margin-left: 12px; vertical-align: middle; }
+    .publication-links, .bib-tools {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 16px;
     }
-    :is(.publication-links, .patent-links) a, .bib-toggle {
+    :is(.publication-links, .patent-events) a, .bib-toggle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -431,7 +432,7 @@
       white-space: nowrap;
       min-height: 20px;
     }
-    :is(.publication-links, .patent-links) svg { width: 16px; height: 16px; flex: none; }
+    :is(.publication-links, .patent-events) svg { width: 16px; height: 16px; flex: none; }
     .bib-toggle, .bib-copy {
       font-family: inherit;
       color: var(--link-orange);
@@ -440,7 +441,7 @@
       padding: 0;
     }
     .bib-toggle:hover, .bib-copy:hover { color: #6e3519; }
-    :is(.publication-links, .patent-links) :is(a, button):hover,
+    :is(.publication-links, .patent-events) :is(a, button):hover,
     .bib-toggle[aria-expanded="true"], .bib-tools a:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -462,7 +463,8 @@
     [data-theme="dark"] :is(.bib-toggle,.bib-copy) { color: #ffb455; }
     @media (max-width: 480px) {
       .publication-links { justify-content: space-between; gap: 6px 2px; }
-      :is(.publication-links, .patent-links) :is(a,button) {
+      .patent-events a { font-size: 13px; min-height: 24px; }
+      .publication-links :is(a,button) {
         flex-direction: column;
         justify-content: center;
         min-width: 42px;
@@ -757,9 +759,7 @@
     <section id="patents" class="page-section section-wrap" data-optional hidden>
       <h2 class="section-title" data-zh="专利成果">Patents</h2>
       <template id="patent-resources">
-        <div class="patent-links">
-          <a><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></a>
-        </div>
+        <a><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></a>
       </template>
       <div class="entries"></div>
     </section>
@@ -828,7 +828,7 @@
         <p class="mountain-footnote">
           <span data-zh="崔艺凡 | 北京科技大学">Yifan Cui | University of Science and Technology Beijing</span>
           <!-- begin updated -->
-          <span class="mountain-updated" data-revision="1d705ebb91447b4d" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <span class="mountain-updated" data-revision="130995c3078c8b55" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
           <!-- end updated -->
         </p>
       </div>
@@ -852,6 +852,6 @@
     </form>
   </dialog>
   <script defer src="profile-data.js?v=20d96a36e8"></script>
-  <script defer src="profile.js?v=439bca1e75"></script>
+  <script defer src="profile.js?v=d0413c8df2"></script>
 </body>
 </html>
