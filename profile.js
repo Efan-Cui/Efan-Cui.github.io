@@ -8,6 +8,38 @@
   const sections = links.map(link => document.querySelector(link.hash));
   let chinese = false;
 
+  const email = document.querySelector('#email-copy');
+  const address = email.getAttribute('href').slice('mailto:'.length);
+  const toast = document.querySelector('#copy-toast');
+  const fallback = document.querySelector('#email-dialog');
+  const field = fallback.querySelector('input');
+  field.value = address;
+  fallback.querySelector('a').href = email.href;
+  let toastTimer;
+  let copying = false;
+
+  email.addEventListener('click', async event => {
+    // Preserve mailto for modified clicks and browsers without dialog support.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !fallback.showModal) return;
+    event.preventDefault();
+    if (copying) return;
+    copying = true;
+    clearTimeout(toastTimer);
+    toast.textContent = '';
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(address);
+      toast.textContent = chinese ? '邮箱地址已复制' : 'Email address copied';
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 2200);
+    } catch {
+      fallback.showModal();
+      field.select();
+    } finally {
+      copying = false;
+    }
+  });
+  field.addEventListener('click', () => field.select());
+
   for (const toggle of document.querySelectorAll('.bib-toggle')) {
     const panel = document.getElementById(toggle.getAttribute('aria-controls'));
     const code = panel.querySelector('code');
@@ -220,6 +252,9 @@
     }
     document.title = zh ? '崔艺凡 | 个人主页' : 'Yifan Cui | Personal Homepage';
     for (const translate of translations) translate();
+    email.title = (chinese ? '点击复制 ' : 'Copy ') + address;
+    email.setAttribute('aria-label', (chinese ? '复制邮箱地址 ' : 'Copy email address ') + address);
+    toast.textContent = '';
     renderProfiles();
     renderSections();
     if (anchor && anchor !== sections[0]) {

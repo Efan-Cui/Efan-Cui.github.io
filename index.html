@@ -121,7 +121,7 @@
       if (localStorage.getItem('yc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=39a83b1f57">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=84634ba391">
   <link rel="preload" as="font" type="font/woff2" href="fonts/lato-v15-regular.woff2" crossorigin>
   <style>
     :root { --page-width: 1024px; }
@@ -176,8 +176,8 @@
       color: #555;
     }
     .site-nav button:hover { background: #f7f7f7; }
-    .site-nav button:focus-visible, a[href]:focus-visible {
-      outline: 2px solid #d87b00;
+    .site-nav button:focus-visible, a[href]:focus-visible, #email-dialog :focus-visible {
+      outline: 2px solid var(--link-orange);
       outline-offset: 3px;
     }
     .site-nav .menu-button { display: none; }
@@ -288,6 +288,11 @@
     .education-detail p {
       margin: 3px 0;
     }
+    .profile-divider {
+      height: 1px;
+      margin: 16px 0 12px;
+      background: linear-gradient(to right, transparent, #ccc 20%, #ccc 80%, transparent);
+    }
     .contact-links {
       display: flex;
       align-items: center;
@@ -297,6 +302,46 @@
     }
     .contact-links a { white-space: nowrap; }
     .contact-links [aria-disabled="true"] { cursor: default; }
+    #copy-toast:not(:empty) {
+      position: fixed;
+      z-index: 1000;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: #242526;
+      color: white;
+      white-space: nowrap;
+      box-shadow: 0 3px 14px #0002;
+    }
+    #email-dialog {
+      width: min(360px, calc(100% - 32px));
+      box-sizing: border-box;
+      border: 1px solid #8886;
+      border-radius: 10px;
+      padding: 20px;
+      background: #fff;
+      color: #222;
+    }
+    #email-dialog::backdrop { background: #11182766; }
+    #email-dialog h2 { margin: 0; font-size: 18px; }
+    #email-dialog p { margin: 8px 0 12px; line-height: 1.5; }
+    #email-dialog input {
+      box-sizing: border-box;
+      width: 100%;
+      border-radius: 5px;
+      padding: 10px;
+      border: 1px solid #8889;
+      color: inherit;
+      background: transparent;
+      font-size: 16px;
+      cursor: text;
+    }
+    #email-dialog form { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    #email-dialog a { color: var(--link-orange); text-decoration: underline; text-underline-offset: 3px; }
+    #email-dialog button { border: 1px solid #8889; padding: 9px 16px; border-radius: 5px; font: inherit; color: inherit; background: transparent; }
     .contact-links svg {
       width: 15px;
       height: 15px;
@@ -383,7 +428,7 @@
     .publication-links svg { width: 16px; height: 16px; flex: none; }
     .bib-toggle, .bib-copy {
       font-family: inherit;
-      color: #f49300;
+      color: var(--link-orange);
       background: transparent;
       border: 0;
       padding: 0;
@@ -406,7 +451,7 @@
     .bib-copy { border: 1px solid currentColor; padding: 5px 9px; border-radius: 5px; }
     .bib-tools :is(a,button) { color: #9d5300; font-size: 14px; }
     .bib-tools [role="status"] { font-size: 13px; }
-    .bib-tools button:focus-visible, .bib-toggle:focus-visible { outline: 2px solid #d87b00; outline-offset: 3px; }
+    .bib-tools button:focus-visible, .bib-toggle:focus-visible { outline: 2px solid var(--link-orange); outline-offset: 3px; }
     [data-theme="dark"] .bib-panel { background: #202328; border-color: #393e47; }
     [data-theme="dark"] :is(.bib-toggle,.bib-copy) { color: #ffb455; }
     @media (max-width: 480px) {
@@ -457,11 +502,14 @@
     .news-month a:hover { text-decoration: underline; }
     .timeline-item > div:only-child { grid-column: 1 / -1; }
     :root[data-theme="dark"] {
+      --link-orange: #ffb455;
       color-scheme: dark;
       background: #17191d;
       color: #e6e7eb;
     }
-    [data-theme="dark"] main a { color: #ffb455; }
+    [data-theme="dark"] #email-dialog { color: #e6e7eb; background: #202328; }
+    [data-theme="dark"] #copy-toast:not(:empty) { color: #17191d; background: #f3f4f6; }
+    [data-theme="dark"] main a { color: var(--link-orange); }
     [data-theme="dark"] main a:is(:hover, :focus) { color: #ffdbab; }
     [data-theme="dark"] .site-nav { background: rgba(23,25,29,.96); }
     [data-theme="dark"] .site-nav :is(a, button),
@@ -504,10 +552,14 @@
       }
     }
     @media (max-width: 640px) {
-      .news-month { grid-template-columns: 1fr; gap: 4px; }
+      .page-section { scroll-margin-top: 58px; }
+      .section-wrap { padding: 14px 12px; }
+      #news { margin-bottom: 0; }
+      .news-month { grid-template-columns: 1fr; gap: 0; margin-top: 6px; }
       .news-month time { padding-top: 0; }
       #backToTop { right: 10px; bottom: 10px; width: 36px; height: 36px; }
-      .contact-links a { min-height: 26px; }
+      .contact-links { margin-block: 0; row-gap: 2px; }
+      .contact-links a { min-height: 32px; }
       .profile-layout,
       .profile-layout tbody,
       .profile-layout tr,
@@ -517,17 +569,31 @@
         box-sizing: border-box;
       }
       .profile-copy {
-        padding: 22px 22px 10px;
+        padding: 16px 12px 8px;
       }
+      h1.profile-name { margin: 0 0 10px; }
+      .profile-copy > p:not(.contact-links) { margin: 9px 0; line-height: 1.36; }
+      html[lang="zh-CN"] .profile-copy > p:not(.contact-links) { line-height: 1.55; }
+      .research-tags { margin: 10px 0 0; gap: 6px; }
+      .research-tag { padding: 4px 8px; }
+      .profile-divider { margin: 10px 0 6px; }
       .profile-photo {
-        padding: 4px 22px 20px;
+        padding: 3px 12px 6px;
       }
       .profile-photo img {
+        display: block;
+        margin-inline: auto;
         width: 145px;
       }
+      .publication-item { padding: 14px 0; gap: 12px; }
+      .publication-content h3 { line-height: 1.35; }
+      .publication-content p { line-height: 1.45; }
+      .patent-entry { padding: 12px 0; }
+      .education-list { margin-top: 10px; }
       .education-item {
         grid-template-columns: 1fr;
         gap: 5px;
+        padding: 14px 0;
       }
       .education-school { gap: 10px; }
       .education-emblem { width: 44px; height: 44px; }
@@ -593,9 +659,9 @@
             <span class="research-tag" data-zh="模型压缩">Model Compression</span>
             <span class="research-tag" data-zh="模型量化">Model Quantization</span>
           </div>
-          <div style="width:100%;height:1px;background:linear-gradient(to right,transparent,#ccc 20%,#ccc 80%,transparent);margin:16px 0 12px;"></div>
+          <div class="profile-divider"></div>
           <p id="contact" class="contact-links" style="text-align:center">
-            <a href="mailto:yifan.cui@xs.ustb.edu.cn" id="email-copy" title="Copy email address" data-zh-title="复制邮箱地址">
+            <a href="mailto:yifan.cui@xs.ustb.edu.cn" id="email-copy">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                 <path d="m3 7 9 6 9-6"></path>
@@ -742,7 +808,7 @@
         <p class="mountain-footnote">
           <span data-zh="崔艺凡 | 北京科技大学">Yifan Cui | University of Science and Technology Beijing</span>
           <!-- begin updated -->
-          <span class="mountain-updated" data-revision="77c6e0d625f5dedb" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <span class="mountain-updated" data-revision="f303940ece97513a" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
           <!-- end updated -->
         </p>
       </div>
@@ -755,38 +821,17 @@
     </svg>
   </button>
 
-  <div id="copy-toast" style="display:none;position:fixed;z-index:1000;padding:8px 13px;background:#222;color:#fff;border-radius:5px;font-size:13px;pointer-events:none;" data-zh="已复制">Copied</div>
-
-  <script>
-    function showToast(event) {
-      const toast = document.getElementById('copy-toast');
-      toast.style.left = Math.min(event.clientX + 10, window.innerWidth - 90) + 'px';
-      toast.style.top = Math.max(event.clientY - 36, 10) + 'px';
-      toast.style.display = 'block';
-      window.setTimeout(() => { toast.style.display = 'none'; }, 1200);
-    }
-
-    function copyText(text, event) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(event));
-        return;
-      }
-      const area = document.createElement('textarea');
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      area.remove();
-      showToast(event);
-    }
-
-    document.getElementById('email-copy').addEventListener('click', function(event) {
-      event.preventDefault();
-      copyText('yifan.cui@xs.ustb.edu.cn', event);
-    });
-
-  </script>
+  <div id="copy-toast" role="status" aria-atomic="true"></div>
+  <dialog id="email-dialog" aria-labelledby="email-heading" aria-describedby="email-help">
+    <h2 id="email-heading" data-zh="联系我">Get in touch</h2>
+    <p id="email-help" data-zh="未能自动复制。请手动复制下方邮箱地址，或打开邮件应用。">Automatic copying failed. Copy the address below or open your email app.</p>
+    <input type="text" readonly autofocus aria-label="Email address" data-zh-label="邮箱地址">
+    <form method="dialog">
+      <a data-zh="打开邮件应用">Open email app</a>
+      <button data-zh="关闭">Close</button>
+    </form>
+  </dialog>
   <script defer src="profile-data.js?v=20d96a36e8"></script>
-  <script defer src="profile.js?v=699e05e7f0"></script>
+  <script defer src="profile.js?v=2e8df975a2"></script>
 </body>
 </html>
