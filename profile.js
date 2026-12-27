@@ -93,28 +93,37 @@
     const article = append(parent, 'article', '', 'patent-entry');
     renderTitle(article, patent);
     if (patent.inventors?.length) {
-      const names = patent.inventors.map(localized).filter(Boolean);
-      append(article, 'p', names.join(chinese ? '、' : ', '));
+      const names = append(article, 'p', '', 'inventors');
+      for (const inventor of patent.inventors) {
+        const name = localized(inventor);
+        if (!name) continue;
+        if (names.childNodes.length) names.append(chinese ? '、' : ', ');
+        append(names, inventor.self ? 'strong' : 'span', name);
+      }
     }
     const statuses = {
       filed: ['Filed', '已申请'], published: ['Published', '已公开'],
       examining: ['Under examination', '实质审查中'], granted: ['Granted', '已授权']
     };
     const status = statuses[patent.status];
-    const type = localized(patent.type);
-    if (type || status) {
-      const line = append(article, 'p', type);
-      if (type && status) line.append(' · ');
+    const info = [patent.type, patent.applicant].map(localized).filter(Boolean).join(' · ');
+    if (info || status) {
+      const line = append(article, 'p', info);
+      if (info && status) line.append(' · ');
       if (status) append(line, 'span', status[chinese ? 1 : 0], 'patent-status ' + patent.status);
     }
-    const fields = [
-      ['applicant', 'Applicant', '申请人'], ['applicationNumber', 'Application no.', '申请号'],
-      ['publicationNumber', 'Publication no.', '公开号'], ['grantNumber', 'Grant no.', '授权公告号'],
-      ['filed', 'Filed', '申请日'], ['published', 'Published', '公开日'], ['granted', 'Granted', '授权日']
+    const events = [
+      ['applicationNumber', 'filed', 'Filed', '申请'],
+      ['publicationNumber', 'published', 'Published', '公开'],
+      ['grantNumber', 'granted', 'Granted', '授权公告']
     ];
-    const details = fields.filter(([key]) => localized(patent[key]))
-      .map(([key, en, zh]) => (chinese ? zh : en) + ' ' + localized(patent[key]));
-    if (details.length) append(article, 'p', details.join(' · '));
+    const details = append(article, 'div', '', 'patent-events');
+    for (const [number, date, en, zh] of events) {
+      if (!patent[number] && !patent[date]) continue;
+      const event = append(details, 'span', chinese ? zh : en);
+      if (patent[number]) event.append(' ' + patent[number]);
+      if (patent[date]) event.append(' (' + patent[date] + ')');
+    }
   }
 
   function renderSections() {
