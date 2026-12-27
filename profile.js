@@ -1,0 +1,199 @@
+(() => {
+  const root = document.documentElement;
+  const data = window.profileData || {};
+  const nav = document.querySelector('.site-nav');
+  const menu = nav.querySelector('.menu-button');
+  const theme = document.querySelector('#theme-switch');
+  const links = [...nav.querySelectorAll('.nav-links a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let chinese = false;
+
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+
+  function localized(value) {
+    if (typeof value === 'string') return value.trim();
+    return (chinese ? value?.zh || value?.en : value?.en || value?.zh)?.trim() || '';
+  }
+
+  function publicURL(value) {
+    if (!value?.trim()) return '';
+    try {
+      const url = new URL(value, location.href);
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
+  }
+
+  function renderProfiles() {
+    for (const link of document.querySelectorAll('[data-profile]')) {
+      const url = publicURL(data.links?.[link.dataset.profile]);
+      if (url) {
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.removeAttribute('aria-disabled');
+      } else {
+        link.setAttribute('role', 'link');
+        link.title = chinese ? '暂无链接' : 'Link unavailable';
+      }
+    }
+  }
+
+  function append(parent, tag, text, className = '') {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    parent.append(element);
+    return element;
+  }
+
+  function renderTitle(parent, item) {
+    const heading = append(parent, 'h3', '');
+    const url = publicURL(item.url);
+    if (url) append(heading, 'a', localized(item.title)).href = url;
+    else heading.textContent = localized(item.title);
+  }
+
+  function renderPatent(parent, patent) {
+    const article = append(parent, 'article', '', 'patent-entry');
+    renderTitle(article, patent);
+    if (patent.inventors?.length) {
+      const names = patent.inventors.map(localized).filter(Boolean);
+      append(article, 'p', names.join(chinese ? '、' : ', '));
+    }
+    const statuses = {
+      filed: ['Filed', '已申请'], published: ['Published', '已公开'],
+      examining: ['Under examination', '实质审查中'], granted: ['Granted', '已授权']
+    };
+    const status = statuses[patent.status];
+    const type = localized(patent.type);
+    if (type || status) {
+      const line = append(article, 'p', type);
+      if (type && status) line.append(' · ');
+      if (status) append(line, 'span', status[chinese ? 1 : 0], 'patent-status ' + patent.status);
+    }
+    const fields = [
+      ['applicant', 'Applicant', '申请人'], ['applicationNumber', 'Application no.', '申请号'],
+      ['publicationNumber', 'Publication no.', '公开号'], ['grantNumber', 'Grant no.', '授权公告号'],
+      ['filed', 'Filed', '申请日'], ['published', 'Published', '公开日'], ['granted', 'Granted', '授权日']
+    ];
+    const details = fields.filter(([key]) => localized(patent[key]))
+      .map(([key, en, zh]) => (chinese ? zh : en) + ' ' + localized(patent[key]));
+    if (details.length) append(article, 'p', details.join(' · '));
+  }
+
+  function renderSections() {
+    for (const section of sections) {
+      if (!section.hasAttribute('data-optional')) continue;
+      const entries = section.querySelector('.entries');
+      const items = (data[section.id] || []).filter(item => localized(item.title));
+      section.hidden = !items.length;
+      nav.querySelector('a[href="#' + section.id + '"]').hidden = section.hidden;
+      entries.replaceChildren();
+      for (const item of items) {
+        if (section.id === 'patents') {
+          renderPatent(entries, item);
+        } else {
+          const row = append(entries, 'article', '', 'timeline-item');
+          if (localized(item.date)) append(row, 'div', localized(item.date), 'timeline-period');
+          const body = append(row, 'div', '');
+          renderTitle(body, item);
+          if (localized(item.description)) append(body, 'p', localized(item.description));
+        }
+      }
+    }
+  }
+
+  // Retain the English HTML as the source and as a fallback without JavaScript.
+  const translations = [];
+  for (const [key, attribute] of [['data-zh', null], ['data-zh-label', 'aria-label'],
+    ['data-zh-title', 'title'], ['data-zh-alt', 'alt']]) {
+    for (const node of document.querySelectorAll('[' + key + ']')) {
+      const english = attribute ? node.getAttribute(attribute) : node.textContent;
+      translations.push(() => {
+        const value = chinese ? node.getAttribute(key) : english;
+        if (attribute) node.setAttribute(attribute, value);
+        else node.textContent = value;
+      });
+    }
+  }
+
+  const footer = document.querySelector('.mountain-footer');
+  function applyLanguage(zh, keepPosition) {
+    const anchor = keepPosition && [...sections, footer].filter(s =>
+      !s.hidden && s.getBoundingClientRect().top <= 80).pop();
+    const before = anchor && anchor.getBoundingClientRect().top;
+    chinese = zh;
+    root.lang = zh ? 'zh-CN' : 'en';
+    for (const button of nav.querySelectorAll('.lang-switch button')) {
+      button.setAttribute('aria-pressed', String(button.lang === root.lang));
+    }
+    document.title = zh ? '崔艺凡 | 个人主页' : 'Yifan Cui | Personal Homepage';
+    for (const translate of translations) translate();
+    renderProfiles();
+    renderSections();
+    if (anchor && anchor !== sections[0]) {
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+    }
+    updateNavigation();
+  }
+
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+
+  const backToTop = document.querySelector('#backToTop');
+  let current = -1;
+  function updateNavigation() {
+    let active = 0;
+    const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+    sections.forEach((section, index) => {
+      if (!section.hidden && (section.getBoundingClientRect().top <= 80 || (atEnd && window.scrollY > 0))) active = index;
+    });
+    backToTop.classList.toggle('visible', window.scrollY > 360);
+    if (current === active) return;
+    current = active;
+    links.forEach((link, index) => {
+      link.classList.toggle('active', index === active);
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  theme.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed', String(dark));
+    save('yc-theme', root.dataset.theme);
+  });
+  nav.querySelector('.lang-switch').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.lang === root.lang) return;
+    applyLanguage(button.lang === 'zh-CN', true);
+    save('yc-lang', root.lang);
+  });
+  menu.hidden = false;
+  nav.querySelector('.nav-tools').hidden = false;
+  let initialChinese = false;
+  try { initialChinese = localStorage.getItem('yc-lang') === 'zh-CN'; } catch {}
+  applyLanguage(initialChinese, false);
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  window.addEventListener('load', updateNavigation);
+})();
