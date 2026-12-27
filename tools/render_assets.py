@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         <header><img width="58" src="{(HOME/'favicon.svg').as_uri()}">University of Science and Technology Beijing</header>
         <section style="display:flex;align-items:center;justify-content:space-between">
           <div><h1>Yifan Cui</h1><p>Efficient inference, model compression<br>and low-bit quantization</p></div>
-          <img width="224" src="{(HOME/'images/template/avatar.svg').as_uri()}">
+          <img width="224" height="284" style="object-fit:cover;border-radius:12px" src="{(HOME/'images/profile/yifan-cui.webp').as_uri()}">
         </section>
         <footer><span style="background:#f49b19;width:62px;height:5px"></span>efan-cui.github.io</footer>
       </main>""",HOME/'share.png')
