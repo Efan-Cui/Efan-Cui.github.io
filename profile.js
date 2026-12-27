@@ -55,6 +55,40 @@
     else heading.textContent = localized(item.title);
   }
 
+  function renderNews(parent, items) {
+    const formatter = new Intl.DateTimeFormat(chinese ? 'zh-CN' : 'en-US', {
+      month: 'short', year: 'numeric', timeZone: 'UTC'
+    });
+    let list, previous;
+    for (const item of items) {
+      const month = localized(item.date);
+      if (!list || month !== previous) {
+        const group = append(parent, 'div', '', 'news-month');
+        const date = append(group, 'time', month, 'timeline-period');
+        if (/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+          date.dateTime = month;
+          date.textContent = formatter.format(new Date(month + '-01T00:00:00Z'));
+        }
+        list = append(group, 'ul', '', 'news-list expanded');
+        previous = month;
+      }
+      const row = append(list, 'li', '', 'news-item');
+      append(row, 'span', '', 'news-dot').setAttribute('aria-hidden', 'true');
+      const text = append(row, 'span', '', 'news-text');
+      const title = localized(item.title);
+      const phrase = localized(item.linkText) || title;
+      const start = title.indexOf(phrase);
+      const url = publicURL(item.url);
+      if (url && start >= 0) {
+        text.append(title.slice(0, start));
+        append(text, 'a', phrase).href = url;
+        text.append(title.slice(start + phrase.length));
+      } else {
+        text.textContent = title;
+      }
+    }
+  }
+
   function renderPatent(parent, patent) {
     const article = append(parent, 'article', '', 'patent-entry');
     renderTitle(article, patent);
@@ -91,6 +125,10 @@
       section.hidden = !items.length;
       nav.querySelector('a[href="#' + section.id + '"]').hidden = section.hidden;
       entries.replaceChildren();
+      if (section.id === 'news') {
+        renderNews(entries, items);
+        continue;
+      }
       for (const item of items) {
         if (section.id === 'patents') {
           renderPatent(entries, item);
