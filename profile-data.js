@@ -33,7 +33,8 @@ window.profileData = {
       applicationNumber: '202611020793.2', filed: '2026-07-09',
       publicationNumber: 'CN122528968A', published: '2026-08-07',
       grantNumber: 'CN122528968B', granted: '2026-11-03',
-      url: 'https://patents.google.com/patent/CN122528968B/zh'
+      url: 'https://patents.google.com/patent/CN122528968B/zh',
+      pdf: 'https://patentimages.storage.googleapis.com/83/8e/58/f657c53ea1a95c/CN122528968B.pdf'
     },
     {
       title: {
@@ -50,7 +51,8 @@ window.profileData = {
       status: 'published',
       applicationNumber: '202611201227.1', filed: '2026-08-10',
       publicationNumber: 'CN122710772A', published: '2026-09-08',
-      url: 'https://patents.google.com/patent/CN122710772A/zh'
+      url: 'https://patents.google.com/patent/CN122710772A/zh',
+      pdf: 'https://patentimages.storage.googleapis.com/e7/1c/b4/1c2a51bc5a4455/CN122710772A.pdf'
     }
   ],
   // Experience, projects and awards support title, date, description and url.

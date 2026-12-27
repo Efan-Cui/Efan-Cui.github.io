@@ -4,15 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Yifan Cui">
-  <meta name="description" content="Yifan Cui is a master's student at the University of Science and Technology Beijing, focusing on efficient model inference, compression, and quantization.">
+  <!-- begin metadata -->
   <title>Yifan Cui | Personal Homepage</title>
+  <link rel="canonical" href="https://efan-cui.github.io/">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Yifan Cui is a master&#x27;s student at the University of Science and Technology Beijing, focusing on efficient model inference, compression, and quantization.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yifan Cui | Personal Homepage">
+  <meta property="og:url" content="https://efan-cui.github.io/">
+  <meta property="og:description" content="Yifan Cui is a master&#x27;s student at the University of Science and Technology Beijing, focusing on efficient model inference, compression, and quantization.">
+  <meta property="og:image" content="https://efan-cui.github.io/share.png">
+  <meta property="og:image:alt" content="Yifan Cui · Efficient inference, model compression and low-bit quantization">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yifan Cui | Personal Homepage">
+  <meta name="twitter:description" content="Yifan Cui is a master&#x27;s student at the University of Science and Technology Beijing, focusing on efficient model inference, compression, and quantization.">
+  <meta name="twitter:image" content="https://efan-cui.github.io/share.png">
+  <meta name="twitter:image:alt" content="Yifan Cui · Efficient inference, model compression and low-bit quantization">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "url": "https://efan-cui.github.io/",
+        "name": "Yifan Cui | Personal Homepage",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://efan-cui.github.io/#person",
+          "name": "Yifan Cui",
+          "alternateName": "崔艺凡",
+          "url": "https://efan-cui.github.io/",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Science and Technology Beijing",
+            "url": "https://www.ustb.edu.cn/"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Hebei Agricultural University"
+            }
+          ],
+          "knowsAbout": [
+            "Efficient model inference",
+            "Model compression",
+            "Model quantization"
+          ],
+          "sameAs": [
+            "https://github.com/Efan-Cui"
+          ]
+        },
+        "hasPart": [
+          {
+            "@id": "https://efan-cui.github.io/TangentQuant/#article"
+          }
+        ]
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://efan-cui.github.io/TangentQuant/#article",
+        "url": "https://efan-cui.github.io/TangentQuant/",
+        "headline": "Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers",
+        "name": "Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Bo-Wen Zhang"
+          },
+          {
+            "@type": "Person",
+            "name": "Yifan Cui",
+            "@id": "https://efan-cui.github.io/#person",
+            "url": "https://efan-cui.github.io/"
+          },
+          {
+            "@type": "Person",
+            "name": "Xiaobin Zhu"
+          },
+          {
+            "@type": "Person",
+            "name": "Shuo Huang"
+          },
+          {
+            "@type": "Person",
+            "name": "Jihong Zhang"
+          },
+          {
+            "@type": "Person",
+            "name": "Xu-Cheng Yin"
+          }
+        ],
+        "datePublished": "2026-12-20",
+        "description": "TangentQuant preserves adjacent-frame denoising dynamics to improve temporal consistency in low-bit video generation.",
+        "sameAs": "https://arxiv.org/abs/2612.32942",
+        "identifier": "arXiv:2612.32942",
+        "image": "https://efan-cui.github.io/TangentQuant/media/method.webp",
+        "inLanguage": "en",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://arxiv.org/pdf/2612.32942"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- end metadata -->
   <script>
     try {
       if (localStorage.getItem('yc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="icon" type="image/svg+xml" href="images/template/avatar.svg">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=39a83b1f57">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/lato-v15-regular.woff2" crossorigin>
   <style>
     :root { --page-width: 1024px; }
     [hidden] { display: none !important; }
@@ -115,6 +225,7 @@
     .profile-photo img {
       width: 85%;
       max-width: 190px;
+      height: auto;
       border-radius: 8px;
     }
     .research-tags {
@@ -251,20 +362,61 @@
     .publication-content p {
       margin: 5px 0;
     }
-    .publication-links {
+    .publication-content { min-width: 0; }
+    .publication-links, .bib-tools {
       display: flex;
-      gap: 16px;
-      white-space: nowrap;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
     }
-    .publication-links a {
+    .publication-links a, .bib-toggle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: nowrap;
+      min-height: 20px;
     }
-    .publication-links svg {
-      width: 16px;
-      height: 16px;
-      flex: none;
+    .publication-links svg { width: 16px; height: 16px; flex: none; }
+    .bib-toggle, .bib-copy {
+      font-family: inherit;
+      color: #f49300;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .bib-toggle:hover, .bib-copy:hover { color: #6e3519; }
+    .publication-links :is(a, button):hover,
+    .bib-toggle[aria-expanded="true"], .bib-tools a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .bib-panel {
+      grid-column: 1 / -1;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 1px solid #e8e8e8;
+      background: #fafafa;
+      border-radius: 6px;
+    }
+    .bib-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.55; margin: 12px 0 0; }
+    .bib-copy { border: 1px solid currentColor; padding: 5px 9px; border-radius: 5px; }
+    .bib-tools :is(a,button) { color: #9d5300; font-size: 14px; }
+    .bib-tools [role="status"] { font-size: 13px; }
+    .bib-tools button:focus-visible, .bib-toggle:focus-visible { outline: 2px solid #d87b00; outline-offset: 3px; }
+    [data-theme="dark"] .bib-panel { background: #202328; border-color: #393e47; }
+    [data-theme="dark"] :is(.bib-toggle,.bib-copy) { color: #ffb455; }
+    @media (max-width: 480px) {
+      .publication-links { justify-content: space-between; gap: 6px 2px; }
+      .publication-links :is(a,button) {
+        flex-direction: column;
+        justify-content: center;
+        min-width: 42px;
+        min-height: 44px;
+        gap: 3px;
+        font-size: 13px;
+      }
     }
     .timeline-item {
       display: grid;
@@ -424,9 +576,7 @@
     <section id="about" class="page-section" style="width:100%;max-width:var(--page-width);margin:0 auto;">
       <table class="profile-layout"><tbody><tr>
         <td class="profile-copy">
-          <p style="text-align:center">
-            <name>Yifan Cui &nbsp;|&nbsp; 崔艺凡</name>
-          </p>
+          <h1 class="profile-name">Yifan Cui &nbsp;|&nbsp; 崔艺凡</h1>
           <p>
             <span class="en-only">I am a master's student in Computer Technology at the
             <a href="https://www.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology Beijing (USTB)</a>.
@@ -469,74 +619,81 @@
           </p>
         </td>
         <td class="profile-photo">
-          <img src="images/template/avatar.svg" alt="Yifan Cui">
+          <img src="images/template/avatar.svg" width="600" height="760" decoding="async" alt="Yifan Cui">
         </td>
       </tr></tbody></table>
     </section>
 
     <section id="news" class="page-section section-wrap" data-optional hidden>
-      <heading data-zh="最新动态">News</heading>
+      <h2 class="section-title" data-zh="最新动态">News</h2>
       <div class="entries"></div>
     </section>
 
     <section id="publications" class="page-section section-wrap">
-      <heading data-zh="学术论文">Publications</heading>
-      <article class="publication-item">
+      <h2 class="section-title" data-zh="学术论文">Publications</h2>
+      <!-- begin papers -->
+      <article class="publication-item" id="tangentquant">
         <a class="publication-preview" href="/TangentQuant/media/method.webp" target="_blank" rel="noopener"
            data-zh-label="在新标签页中查看 TangentQuant 方法原图" aria-label="Open the full-resolution TangentQuant method overview in a new tab">
-          <img class="publication-image" src="/TangentQuant/media/method.webp" width="2800" height="1410"
-               loading="lazy" decoding="async" data-zh-alt="TangentQuant 方法图，展示状态与动态的差异、切向量量化网格构建和去噪引导投影。" alt="TangentQuant method overview showing the state–dynamics mismatch, tangent lattice construction and denoising-guided projection.">
+          <img class="publication-image" src="images/preview/tangentquant.webp?v=7f789101ee" width="2800" height="1410"
+               loading="lazy" decoding="async" data-zh-alt="TangentQuant 方法概览" alt="TangentQuant method overview">
         </a>
         <div class="publication-content">
           <h3><a href="/TangentQuant/">Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers</a></h3>
           <p>Bo-Wen Zhang, <strong>Yifan Cui</strong>, Xiaobin Zhu, Shuo Huang, Jihong Zhang, Xu-Cheng Yin</p>
           <p><em>AAAI 2027</em> <strong class="publication-oral">Oral</strong></p>
           <p><strong data-zh="总结">Summary</strong> · <span data-zh="TangentQuant 通过保持相邻帧之间的去噪动态，提升低比特视频生成的时序一致性。">TangentQuant preserves adjacent-frame denoising dynamics to improve temporal consistency in low-bit video generation.</span></p>
-          <p class="publication-links">
-            <a href="https://arxiv.org/abs/2612.32942">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8M8 16h6"></path>
-              </svg><span data-zh="论文">Paper</span>
-            </a>
-            <a href="https://github.com/Efan-Cui/TangentQuant">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <use href="#github-mark"></use>
-              </svg><span data-zh="代码">Code</span>
-            </a>
-            <a href="/TangentQuant/">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse>
-                <path d="M2 12h20"></path>
-              </svg><span data-zh="项目">Project</span>
-            </a>
-          </p>
+          <div class="publication-links">
+            <a href="https://arxiv.org/abs/2612.32942"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8M8 16h6"/></svg><span data-zh="论文">Paper</span></a>
+            <a href="https://github.com/Efan-Cui/TangentQuant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#github-mark" fill="currentColor" stroke="none"/></svg><span data-zh="代码">Code</span></a>
+            <a href="/TangentQuant/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-zh="项目">Project</span></a>
+            <a href="/TangentQuant/media/TangentQuant-Poster.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10m-5-4v4M7 7h10M7 11h3m4 0h3"/></svg><span data-zh="海报">Poster</span></a>
+            <button type="button" class="bib-toggle" aria-controls="bib-tangentquant" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v4l-3 2 3 2v4a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v4l3 2-3 2v4a2 2 0 0 1-2 2h-2"/></svg><span data-zh="BibTeX">BibTeX</span></button>
+          </div>
+          <noscript><a href="citations/tangentquant.bib">BibTeX</a></noscript>
+        </div>
+        <div class="bib-panel" id="bib-tangentquant" hidden>
+          <div class="bib-tools">
+            <a href="citations/tangentquant.bib" download data-zh="下载 .bib">Download .bib</a>
+            <button class="bib-copy" type="button" data-zh="复制 BibTeX">Copy BibTeX</button>
+            <span role="status"></span>
+          </div>
+          <pre tabindex="0"><code>@inproceedings{tangentquant,
+  title = {Quantize Dynamics, Not States: Tangent-Preserving Quantization for
+           Video Diffusion Transformers},
+  author = {Zhang, Bo-Wen and Cui, Yifan and Zhu, Xiaobin and Huang, Shuo and
+            Zhang, Jihong and Yin, Xu-Cheng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}</code></pre>
         </div>
       </article>
+      <!-- end papers -->
     </section>
 
     <section id="patents" class="page-section section-wrap" data-optional hidden>
-      <heading data-zh="专利成果">Patents</heading>
+      <h2 class="section-title" data-zh="专利成果">Patents</h2>
       <div class="entries"></div>
     </section>
 
     <section id="experience" class="page-section section-wrap" data-optional hidden>
-      <heading data-zh="实习经历">Internship Experience</heading>
+      <h2 class="section-title" data-zh="实习经历">Internship Experience</h2>
       <div class="entries"></div>
     </section>
 
     <section id="projects" class="page-section section-wrap" data-optional hidden>
-      <heading data-zh="研究项目">Projects</heading>
+      <h2 class="section-title" data-zh="研究项目">Projects</h2>
       <div class="entries"></div>
     </section>
 
     <section id="education" class="page-section section-wrap">
-      <heading data-zh="教育经历">Education</heading>
+      <h2 class="section-title" data-zh="教育经历">Education</h2>
       <div class="education-list">
+        <!-- begin education -->
         <article class="education-item">
           <div class="education-period" data-zh="2025年9月 – 2028年7月">Sep. 2025 - Jul. 2028</div>
           <div class="education-school">
-            <img class="education-emblem" src="images/education/ustb.png" width="56" height="56" alt="">
+            <img class="education-emblem" src="images/education/ustb.png" width="56" height="56" loading="lazy" decoding="async" alt="">
             <div class="education-detail">
               <strong data-zh="北京科技大学">University of Science and Technology Beijing</strong>
               <p data-zh="计算机技术专业硕士研究生">M.Eng. Student in Computer Technology</p>
@@ -547,19 +704,20 @@
         <article class="education-item">
           <div class="education-period" data-zh="2021年9月 – 2025年6月">Sep. 2021 - Jun. 2025</div>
           <div class="education-school">
-            <img class="education-emblem" src="images/education/hebau.png" width="56" height="56" alt="">
+            <img class="education-emblem" src="images/education/hebau.png" width="56" height="56" loading="lazy" decoding="async" alt="">
             <div class="education-detail">
               <strong data-zh="河北农业大学">Hebei Agricultural University</strong>
-              <p data-zh="学士学位">Bachelor's degree</p>
+              <p data-zh="学士学位">Bachelor&#x27;s degree</p>
               <p data-zh="中国，保定">Baoding, China</p>
             </div>
           </div>
         </article>
+        <!-- end education -->
       </div>
     </section>
 
     <section id="awards" class="page-section section-wrap" data-optional hidden>
-      <heading data-zh="荣誉奖励">Awards and Honors</heading>
+      <h2 class="section-title" data-zh="荣誉奖励">Awards and Honors</h2>
       <div class="entries"></div>
     </section>
 
@@ -581,7 +739,9 @@
         </a>
         <p class="mountain-footnote">
           <span data-zh="崔艺凡 | 北京科技大学">Yifan Cui | University of Science and Technology Beijing</span>
-          <span class="mountain-updated" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <!-- begin updated -->
+          <span class="mountain-updated" data-revision="28c50d20e8f4ba12" data-zh="最后更新于 2026 年 12 月 27 日">Updated December 27, 2026</span>
+          <!-- end updated -->
         </p>
       </div>
     </div>
@@ -624,7 +784,7 @@
     });
 
   </script>
-  <script src="profile-data.js"></script>
-  <script src="profile.js"></script>
+  <script defer src="profile-data.js?v=20d96a36e8"></script>
+  <script defer src="profile.js?v=699e05e7f0"></script>
 </body>
 </html>

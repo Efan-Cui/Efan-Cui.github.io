@@ -1,0 +1,76 @@
+{
+  "publications": [
+    {
+      "id": "tangentquant",
+      "short": "TangentQuant",
+      "title": "Quantize Dynamics, Not States: Tangent-Preserving Quantization for Video Diffusion Transformers",
+      "authors": [
+        "Zhang, Bo-Wen",
+        "Cui, Yifan",
+        "Zhu, Xiaobin",
+        "Huang, Shuo",
+        "Zhang, Jihong",
+        "Yin, Xu-Cheng"
+      ],
+      "venue": "AAAI",
+      "year": 2027,
+      "oral": true,
+      "booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "preprintDate": "2026-12-20",
+      "arxiv": "2612.32942",
+      "project": "/TangentQuant/",
+      "code": "https://github.com/Efan-Cui/TangentQuant",
+      "poster": "/TangentQuant/media/TangentQuant-Poster.pdf",
+      "slides": "",
+      "video": "",
+      "figure": "/TangentQuant/media/method.webp",
+      "preview": "images/preview/tangentquant.webp",
+      "width": 2800,
+      "height": 1410,
+      "summary": {
+        "en": "TangentQuant preserves adjacent-frame denoising dynamics to improve temporal consistency in low-bit video generation.",
+        "zh": "TangentQuant 通过保持相邻帧之间的去噪动态，提升低比特视频生成的时序一致性。"
+      }
+    }
+  ],
+  "education": [
+    {
+      "emblem": "images/education/ustb.png",
+      "period": {
+        "zh": "2025年9月 – 2028年7月",
+        "en": "Sep. 2025 - Jul. 2028"
+      },
+      "school": {
+        "zh": "北京科技大学",
+        "en": "University of Science and Technology Beijing"
+      },
+      "degree": {
+        "zh": "计算机技术专业硕士研究生",
+        "en": "M.Eng. Student in Computer Technology"
+      },
+      "location": {
+        "zh": "中国，北京",
+        "en": "Beijing, China"
+      }
+    },
+    {
+      "emblem": "images/education/hebau.png",
+      "period": {
+        "zh": "2021年9月 – 2025年6月",
+        "en": "Sep. 2021 - Jun. 2025"
+      },
+      "school": {
+        "zh": "河北农业大学",
+        "en": "Hebei Agricultural University"
+      },
+      "degree": {
+        "zh": "学士学位",
+        "en": "Bachelor's degree"
+      },
+      "location": {
+        "zh": "中国，保定",
+        "en": "Baoding, China"
+      }
+    }
+  ]
+}

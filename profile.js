@@ -8,6 +8,40 @@
   const sections = links.map(link => document.querySelector(link.hash));
   let chinese = false;
 
+  for (const toggle of document.querySelectorAll('.bib-toggle')) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    const code = panel.querySelector('code');
+    const status = panel.querySelector('[role="status"]');
+    toggle.hidden = false;
+    function setOpen(open) {
+      const selection = window.getSelection();
+      if (!open && code.contains(selection.anchorNode)) selection.removeAllRanges();
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      status.textContent = '';
+    }
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    panel.querySelector('.bib-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        status.textContent = chinese ? '已复制引用' : 'BibTeX copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = chinese ? '已选中文本，请手动复制。' : 'BibTeX selected. Use your device’s Copy command.';
+      }
+    });
+  }
+
   function save(key, value) {
     try { localStorage.setItem(key, value); } catch {}
   }
@@ -111,6 +145,13 @@
       const line = append(article, 'p', info);
       if (info && status) line.append(' · ');
       if (status) append(line, 'span', status[chinese ? 1 : 0], 'patent-status ' + patent.status);
+      const pdf = publicURL(patent.pdf);
+      if (pdf) {
+        line.append(' · ');
+        const link = append(line, 'a', 'PDF');
+        link.href = pdf;
+        link.setAttribute('aria-label', localized(patent.title) + ' (PDF)');
+      }
     }
     const events = [
       ['applicationNumber', 'filed', 'Filed', '申请'],
@@ -172,6 +213,7 @@
       !s.hidden && s.getBoundingClientRect().top <= 80).pop();
     const before = anchor && anchor.getBoundingClientRect().top;
     chinese = zh;
+    document.querySelectorAll('.bib-panel [role="status"]').forEach(node => { node.textContent = ''; });
     root.lang = zh ? 'zh-CN' : 'en';
     for (const button of nav.querySelectorAll('.lang-switch button')) {
       button.setAttribute('aria-pressed', String(button.lang === root.lang));
