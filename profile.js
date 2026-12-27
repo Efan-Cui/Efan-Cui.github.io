@@ -194,18 +194,14 @@
       if (patent[number]) event.append(' ' + patent[number]);
       if (patent[date]) event.append(' (' + patent[date] + ')');
     }
-    const urls = { details: detailsURL, pdf: publicURL(patent.pdf) };
-    if (!urls.details && !urls.pdf) return;
+    const fullTextURL = detailsURL || publicURL(patent.pdf);
+    if (!fullTextURL) return;
     const resources = document.getElementById('patent-resources').content.cloneNode(true);
-    for (const link of resources.querySelectorAll('a')) {
-      const url = urls[link.dataset.resource];
-      if (!url) {
-        link.remove();
-        continue;
-      }
-      link.href = url;
-      link.setAttribute('aria-label', link.textContent + ' · ' + localized(patent.title));
-    }
+    const link = resources.querySelector('a');
+    const label = chinese ? '原文' : 'Full Text';
+    link.href = fullTextURL;
+    link.append(label);
+    link.setAttribute('aria-label', label + ' · ' + localized(patent.title));
     article.append(resources);
   }
 
