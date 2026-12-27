@@ -167,7 +167,7 @@ def publication(p):
                loading="lazy" decoding="async" data-zh-alt="{name} 方法概览" alt="{name} method overview">
         </a>
         <div class="publication-content">
-          <h3><a href="{url(p['project'])}">{esc(p['title'])}</a></h3>
+          <h3>{esc(p['title'])}</h3>
           <p>{authors}</p>
           <p><em>{esc(p['venue'])} {p['year']}</em>{oral}</p>
           <p><strong data-zh="总结">Summary</strong> · {translated('span',p['summary'])}</p>
