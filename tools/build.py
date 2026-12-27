@@ -33,7 +33,7 @@ LABELS = {'paper': ('Paper', '论文'), 'code': ('Code', '代码'), 'project': (
 def version(path):
     # Normalize line endings so Windows and Linux produce identical URLs.
     content = path.read_bytes()
-    if path.suffix in ('.css', '.js'):
+    if path.suffix in ('.css', '.js', '.svg'):
         content = content.replace(b'\r\n', b'\n')
     return sha256(content).hexdigest()[:10]
 
@@ -99,11 +99,13 @@ def metadata(p=None):
         graph = [{'@type': 'ProfilePage', 'url': BASE, 'name': title, 'mainEntity': profile,
                   'hasPart': [{'@id': article(pub)['@id']} for pub in PAPERS]}]
         graph += [article(pub) for pub in PAPERS]
-    image = address + 'share.png'
+    def asset(name):
+        return name if p else f'{name}?v={version(HOME / name)}'
+    image = address + asset('share.png')
     lines = [f'<title>{esc(title)}</title>', f'<link rel="canonical" href="{esc(address)}">',
-             '<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">',
-             '<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">',
-             '<link rel="apple-touch-icon" href="apple-touch-icon.png">']
+             f'<link rel="icon" href="{asset("favicon.png")}" type="image/png" sizes="64x64">',
+             f'<link rel="icon" href="{asset("favicon.svg")}" type="image/svg+xml" sizes="any">',
+             f'<link rel="apple-touch-icon" href="{asset("apple-touch-icon.png")}">']
     tags = [('description', description), ('robots','index,follow,max-image-preview:large'),
             ('og:type','article' if p else 'profile'), ('og:title', title), ('og:url', address),
             ('og:description', description), ('og:image', image), ('og:image:alt', alt),
