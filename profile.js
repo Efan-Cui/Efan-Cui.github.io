@@ -161,7 +161,7 @@
       /^(https:\/\/patents\.google\.com\/patent\/[^/]+\/)(?:zh|en)\/?$/,
       '$1' + (chinese ? 'zh' : 'en')
     );
-    renderTitle(article, { ...patent, url: detailsURL });
+    append(article, 'h3', localized(patent.title));
     if (patent.inventors?.length) {
       const names = append(article, 'p', '', 'inventors');
       for (const inventor of patent.inventors) {
